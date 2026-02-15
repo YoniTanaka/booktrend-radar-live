@@ -1,0 +1,2 @@
+# Optional dependency for .env auto-loading; agent runs without it.
+python-dotenv>=1.0.1

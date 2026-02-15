@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookTrend Radar</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="silk-layer silk-a"></div>
+  <div class="silk-layer silk-b"></div>
+
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Trend Intelligence</p>
+      <h1>BookTok Radar</h1>
+      <p class="subtitle">Track YA and New Adult books before they peak.</p>
+      <div class="actions">
+        <button id="runScanBtn" class="btn btn-primary">Run Scan Now</button>
+        <button id="triggerAutoScanBtn" class="btn btn-secondary">Trigger Auto-Scan</button>
+        <a id="downloadReport" class="btn btn-ghost" href="/api/report.md?run_at=latest" download>Download Report</a>
+      </div>
+      <p id="runStatus" class="status">Ready.</p>
+      <p id="autoScanStatus" class="muted tiny"></p>
+    </header>
+
+    <section class="controls card">
+      <label>
+        Run
+        <select id="runSelect"></select>
+      </label>
+      <label>
+        Segment
+        <select id="segmentSelect">
+          <option value="all">All</option>
+          <option value="ya">YA</option>
+          <option value="new-adult">New Adult</option>
+          <option value="romantasy">Romantasy</option>
+        </select>
+      </label>
+      <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat card"><p>Total Books</p><h2 id="statBooks">0</h2></article>
+      <article class="stat card"><p>Total Mentions</p><h2 id="statMentions">0</h2></article>
+      <article class="stat card"><p>Average Score</p><h2 id="statScore">0.0</h2></article>
+      <article class="stat card"><p>Run Timestamp</p><h2 id="statRun">-</h2></article>
+    </section>
+
+    <section class="table-wrap card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Book</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Score</th>
+            <th>Mentions</th>
+            <th>Delta</th>
+            <th>Platforms</th>
+          </tr>
+        </thead>
+        <tbody id="trendBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card panel">
+      <h3>Monthly Trend History</h3>
+      <div class="controls history-controls">
+        <label>
+          Month
+          <select id="monthlyMonthSelect"></select>
+        </label>
+        <label>
+          Segment
+          <select id="monthlySegmentSelect">
+            <option value="all">All</option>
+            <option value="ya">YA</option>
+            <option value="new-adult">New Adult</option>
+            <option value="romantasy">Romantasy</option>
+          </select>
+        </label>
+        <label>
+          Search
+          <input id="monthlySearchInput" placeholder="Title or author">
+        </label>
+        <button id="monthlyRefreshBtn" class="btn btn-secondary">Load Month</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Book</th>
+              <th>Author</th>
+              <th>Genre</th>
+              <th>Peak Score</th>
+              <th>Peak Mentions</th>
+              <th>Appearances</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ops-grid">
+      <article class="card panel">
+        <h3>Watchlists</h3>
+        <form id="watchlistForm" class="mini-form">
+          <label>Name <input id="watchlistName" required></label>
+          <label>Segment
+            <select id="watchlistSegment">
+              <option value="all">All</option>
+              <option value="ya">YA</option>
+              <option value="new-adult">New Adult</option>
+              <option value="romantasy">Romantasy</option>
+            </select>
+          </label>
+          <label>Keyword <input id="watchlistKeyword" placeholder="Optional"></label>
+          <label>Min Score <input id="watchlistMinScore" type="number" step="0.1" min="0" value="0"></label>
+          <button class="btn btn-secondary" type="submit">Add Watchlist</button>
+        </form>
+        <div id="watchlistItems" class="chips"></div>
+      </article>
+
+      <article class="card panel">
+        <h3>Alert Channels</h3>
+        <form id="channelForm" class="mini-form">
+          <label>Type
+            <select id="channelType">
+              <option value="slack">Slack Webhook</option>
+              <option value="email">Email</option>
+            </select>
+          </label>
+          <label>Target <input id="channelTarget" placeholder="Webhook URL or email" required></label>
+          <button class="btn btn-secondary" type="submit">Add Channel</button>
+        </form>
+        <div id="channelItems" class="chips"></div>
+        <p class="muted tiny">After adding a channel, click Test.</p>
+      </article>
+    </section>
+
+    <section class="card panel">
+      <h3>Alert History</h3>
+      <div id="eventItems" class="history"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
